@@ -38,5 +38,5 @@ export async function onRequestPost({ request, env }) {
     body: JSON.stringify({ amount: plan.amount, currency: "INR", receipt: "tbv_" + Date.now(), notes: { plan: b.plan, email, ...(user && { uid: user.id }) } }),
   });
   if (fresh) await savePending(env, order.id, fresh.email, fresh.password);
-  return json({ key: env.RAZORPAY_KEY_ID, orderId: order.id, amount: order.amount, name: plan.name, email }, 200, cookies);
+  return json({ key: env.RAZORPAY_KEY_ID, orderId: order.id, amount: order.amount, name: plan.name, email, hidePhone: env.RAZORPAY_HIDE_PHONE === "yes" }, 200, cookies);
 }
