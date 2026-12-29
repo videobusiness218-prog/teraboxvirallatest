@@ -1,4 +1,4 @@
-import { json, readBody, cleanEmail, userCookies, limited, razorpay, trim, PLANS } from "../_lib/util.js";
+import { json, readBody, cleanEmail, userCookies, limited, razorpay, trim, orderCookies, PLANS } from "../_lib/util.js";
 import { checkPassword, findAccount } from "../_lib/firebase.js";
 import { currentMember, ensureMember, savePending, publicView, statusOf } from "../_lib/members.js";
 
@@ -47,6 +47,7 @@ export async function onRequestPost({ request, env }) {
     body: JSON.stringify({ amount: plan.amount, currency: "INR", receipt: "tbv_" + Date.now(), notes: { plan: b.plan, email, ...(user && { uid: user.id }) } }),
   });
   const contact = ownerPhone(env);
+  cookies = [...cookies, ...await orderCookies(env, { order: order.id, ...(fresh || { uid: user.id }) })];
   if (fresh) await savePending(env, order.id, fresh.email, fresh.password);
   return json({ key: trim(env.RAZORPAY_KEY_ID), orderId: order.id, amount: order.amount, name: plan.name, email, contact }, 200, cookies);
 }

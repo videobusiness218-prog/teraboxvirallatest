@@ -90,9 +90,23 @@ export async function unlock(env, value) {
   return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unhex(iv) }, await lockKey(env), unhex(data)));
 }
 
+// Remembers which browser started a payment, so its buyer is logged in when the money arrives, even after a reload.
+// The content is encrypted and page scripts cannot read it. It lasts 2 hours and is removed once used.
+export async function orderCookies(env, data) {
+  return [cookie("tbv_order", await lock(env, JSON.stringify({ ...data, for: "order", until: Date.now() + DAY / 12 })), 7200),
+    cookie("tbv_pay", "1", 7200, "SameSite=Lax")]; // only tells the page to ask the server
+}
+export const clearOrderCookies = [cookie("tbv_order", "", 0), cookie("tbv_pay", "", 0, "SameSite=Lax")];
+export async function startedOrder(env, request) {
+  try {
+    const data = JSON.parse(await unlock(env, readCookie(request, "tbv_order")));
+    return data.for === "order" && data.until > Date.now() ? data : null;
+  } catch { return null; }
+}
+
 // Light per-visitor limit for login and checkout.
-export async function limited(request, name, max) {
-  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+export async function limited(request, name, max, who) {
+  const ip = who || request.headers.get("CF-Connecting-IP") || "unknown";
   const key = new Request(`https://rate.local/${name}/${encodeURIComponent(ip)}/${Math.floor(Date.now() / 600000)}`);
   const hit = await caches.default.match(key);
   const count = hit ? Number(await hit.text()) : 0;

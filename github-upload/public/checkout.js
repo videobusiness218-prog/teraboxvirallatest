@@ -2,6 +2,30 @@ const $ = (id) => document.getElementById(id);
 const say = (text) => { $("msg").textContent = text; };
 let plan, member;
 
+// Checks every few seconds, and at once when the buyer returns from a UPI app. The server logs them in.
+let stopWaiting = () => {};
+function waitForMoney(done, gaveUp = () => {}) {
+  stopWaiting();
+  let tries = 0, busy = false, timer = 0, over = false;
+  const back = () => { if (!document.hidden) check(); };
+  const stop = stopWaiting = () => { over = true; clearTimeout(timer); removeEventListener("pageshow", back); document.removeEventListener("visibilitychange", back); };
+  async function check() {
+    if (busy || over) return;
+    busy = true; clearTimeout(timer);
+    let s = {};
+    try { s = await window.api("resume", {}); } catch {}
+    busy = false;
+    if (over) return;
+    if (s.loggedIn) { stop(); return done(s); }
+    if (s.paid) { stop(); return location.assign("/account"); } // paid, but the account has another password
+    if (++tries > 90) { stop(); return gaveUp(); }
+    timer = setTimeout(check, tries < 12 ? 5000 : 9000);
+  }
+  addEventListener("pageshow", back); document.addEventListener("visibilitychange", back);
+  timer = setTimeout(check, 5000);
+  return check;
+}
+
 // The buyer can see the password they are creating.
 const showPasswords = (on) => { for (const id of ["password", "confirm"]) $(id).type = on ? "text" : "password"; };
 $("showpw").onchange = () => showPasswords($("showpw").checked);
@@ -22,6 +46,8 @@ function showLogin({ email, password }) {
 
 window.premiumReady.then((s) => {
   member = s.loggedIn ? s : null;
+  if (s.paid) return location.replace("/account?paid=1"); // paid before the page was reloaded
+  if (s.waiting) { $("status").textContent = "Checking your payment..."; waitForMoney(() => location.replace("/account?paid=1")); }
   if (s.premium) return isActive(s);
   if (s.status === "expired") {
     $("title").textContent = "Renew Premium";
@@ -64,23 +90,25 @@ $("payForm").onsubmit = async (e) => {
     const order = await window.api("create-order", { plan, ...login });
     if (order.active) { say(""); return isActive(order); }
     say("");
+    let paymentId = "", finished = false;
     const box = new window.Razorpay({
       key: order.key, order_id: order.orderId, amount: order.amount, currency: "INR",
       name: "TeraBoxViral", description: "Premium " + order.name, prefill: { email: order.email, ...(order.contact && { contact: order.contact }) }, theme: { color: "#facc15" },
-      modal: { ondismiss: () => say("Payment was not completed. Press Pay to try again.") },
-      handler: async (r) => {
+      modal: { ondismiss: () => { if (!paymentId && !finished) say("Payment was not completed. Press Pay to try again."); } },
+      handler: (r) => {
         say("Confirming your payment...");
         $("payForm").hidden = true;
-        for (let i = 0; i < 10; i++) { // the account is made once Razorpay confirms the money
-          try {
-            await window.api("verify-payment", r);
-            if (login) { await window.api("login", login); return showLogin(login); }
-            return location.assign("/account?paid=1");
-          } catch { await new Promise((ok) => setTimeout(ok, 4000)); }
-        }
-        say(`Your bank has not confirmed yet. Do not pay again. Wait a few minutes, then log in with your email and password. Payment ID: ${r.razorpay_payment_id}`);
+        paymentId = r.razorpay_payment_id;
+        window.api("verify-payment", r).catch(() => {}).finally(check);
       },
     });
+    // Asks the server until the money is confirmed. It also works when the UPI app never reports back to this page.
+    const check = waitForMoney(() => {
+      finished = true;
+      try { box.close(); } catch {}
+      $("payForm").hidden = true;
+      if (login) showLogin(login); else location.assign("/account?paid=1");
+    }, () => { if (paymentId) say(`Your bank has not confirmed yet. Do not pay again. Open this page again in a few minutes and you will be logged in. Payment ID: ${paymentId}`); });
     box.on("payment.failed", (r) => say(r.error?.description || "Payment failed. Please try again."));
     box.open();
   } catch (err) { say(err.message); }

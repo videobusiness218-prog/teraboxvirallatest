@@ -8,6 +8,9 @@ window.api = async (path, body) => {
 window.showDate = (ms) => new Date(ms).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
 window.premiumReady = (async () => {
   const guest = { loggedIn: false, premium: false, status: "none" };
+  if (document.cookie.includes("tbv_pay=1")) { // came back from paying: finish it and log in
+    try { const s = await window.api("resume", {}); if (s.loggedIn) return s; guest.waiting = s.waiting; } catch {}
+  }
   if (!document.cookie.includes("tbv_in=1")) return guest;
   try { return await window.api("me"); } catch { return guest; }
 })();
