@@ -56,3 +56,14 @@ table{font-size:15px}th,td{padding:10px 8px}th:first-child,td:first-child{paddin
 @media(max-width:350px){.price{display:none}}
 fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}.stack .link{width:auto;min-height:44px}.chosen{margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.stack p{margin:4px 0}#pay{font-size:18px;min-height:52px}
 header .account{white-space:nowrap}
+
+/* Premium offer and glowing bolt */
+.popup{max-width:440px;padding:26px 22px 22px;border:2px solid #facc15;border-radius:16px;z-index:50}.popup b{display:block;font-size:22px;line-height:1.3;padding:0 28px}.popup p{margin:8px 0 16px;font-size:17px}
+.popup a{font-size:18px;padding:13px 26px;min-height:52px}.popup.center{bottom:auto;top:50%;transform:translateY(-50%);box-shadow:0 0 0 100vmax #000a}
+.bolt{display:inline-block;animation:glow 1.4s ease-in-out infinite}
+@keyframes glow{0%,100%{transform:scale(1);filter:drop-shadow(0 0 1px #fde047)}50%{transform:scale(1.25);filter:brightness(1.35) drop-shadow(0 0 5px #fde047) drop-shadow(0 0 10px #fff)}}
+.popup .bolt{background:#dc2626;border-radius:50%;width:1.7em;height:1.7em;line-height:1.7em;text-align:center;margin-right:4px;animation-name:glow-badge}
+@keyframes glow-badge{0%,100%{transform:scale(1);box-shadow:0 0 0 #dc262600}50%{transform:scale(1.12);box-shadow:0 0 14px 3px #dc2626}}
+@media(prefers-reduced-motion:reduce){.bolt{animation:none!important}}
+.perks{list-style:none;padding:0;display:grid;gap:10px}.perks li{background:#fefce8;border:1px solid #fde68a;border-radius:8px;padding:12px;margin:0}.perks b{display:block}
+.compare td+td,.compare th+th{text-align:center}

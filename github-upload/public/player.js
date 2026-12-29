@@ -46,8 +46,8 @@ function show(file, resume) {
   video.poster = file.thumb || "";
   $("quality").replaceChildren(...file.streams.map((s) => new Option(s.label, s.url)));
   $("quality").parentElement.hidden = file.streams.length < 2;
-  $("download").hidden = !file.download;
-  if (file.download) $("download").href = file.download;
+  $("download").hidden = !file.canDownload;
+  $("download").href = file.download || "/premium";
   $("download").textContent = $("download").dataset.label + (file.size ? ` (${file.size})` : "");
   $("tools").hidden = false;
   say([file.title, file.duration].filter(Boolean).join(" · "));
@@ -81,6 +81,12 @@ $("playForm").onsubmit = async (e) => {
   } finally { $("play").disabled = false; }
 };
 
+// Without Premium, Download shows the offer instead.
+$("download").onclick = (e) => {
+  if (current.download) return;
+  e.preventDefault();
+  window.showOffer("download");
+};
 $("quality").onchange = () => start($("quality").value, video.currentTime);
 $("speed").onchange = () => { video.playbackRate = Number($("speed").value); };
 $("pip").hidden = !document.pictureInPictureEnabled;
