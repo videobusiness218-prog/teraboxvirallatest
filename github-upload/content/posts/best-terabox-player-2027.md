@@ -7,7 +7,7 @@ The best TeraBox player depends on the job: watching one video, saving a file, o
 ## Quick comparison for 2027
 
 | Player | Quality listed | Download | Subtitles | Login |
-| [TeraBoxViral](/) | 360p and 480p | Yes, when TeraBox gives a link | Your own .srt or .vtt | Not needed to play |
+| [TeraBoxViral](/) | 360p and 480p | With Premium, from ₹10, when TeraBox gives a link | Your own .srt or .vtt | Not needed to play |
 | PlayTera | 360p to 1080p | Yes | Your own .srt or .vtt | Not needed |
 | LinkPlay | 480p to 1080p and above | Yes, original file | Not listed | Not needed |
 | TeraDownloader | "High quality" | Yes, single files | Not listed | Not needed |

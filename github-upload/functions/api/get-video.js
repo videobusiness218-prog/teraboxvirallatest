@@ -1,9 +1,16 @@
 import { json } from "../_lib/util.js";
+import { currentMember, statusOf } from "../_lib/members.js";
 
 const HOSTS = ["terabox.com", "terabox.app", "terabox.fun", "teraboxapp.com", "1024terabox.com", "1024tera.com", "1024tera.co",
   "nephobox.com", "4funbox.com", "4funbox.co", "mirrobox.com", "freeterabox.com", "momerybox.com", "tibibox.com", "teraboxlink.com",
   "teraboxshare.com", "teraboxurl.com", "terasharelink.com", "terasharefile.com", "terafileshare.com"];
 const LIMIT = 15; // links per visitor per 10 minutes, protects your API credits
+
+// Downloads are for Premium. The link itself is never sent to anyone else, so it cannot be found in the page.
+async function isPremium(env, request) {
+  try { const user = await currentMember(env, request); return !!user && statusOf(user) === "active"; }
+  catch { return false; } // a login problem must not stop the video
+}
 
 function parseShare(raw) {
   try {
@@ -56,7 +63,8 @@ export async function onRequestPost({ request, env }) {
     const list = (await res.json())?.list;
     const files = (Array.isArray(list) ? list : []).slice(0, 50).map(toFile).filter((f) => f.streams.length);
     if (!files.length) return json({ success: false, message: "No video found. The link may be private, expired, password protected or not a video." }, 404);
-    return json({ success: true, files });
+    const premium = files.some((f) => f.download) && await isPremium(env, request);
+    return json({ success: true, files: files.map((f) => ({ ...f, canDownload: !!f.download, download: premium ? f.download : "" })) });
   } catch {
     return json({ success: false, message: "Player service is busy. Please retry." }, 502);
   }

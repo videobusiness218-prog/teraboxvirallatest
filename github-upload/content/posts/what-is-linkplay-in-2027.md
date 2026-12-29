@@ -17,7 +17,7 @@ LinkPlay.in is an independent player and downloader for TeraBox share links. It 
 
 | | LinkPlay.in | TeraBoxViral |
 | Highest quality listed | 1080p and above | 480p |
-| Download | Original file | When TeraBox gives a link |
+| Download | Original file | With Premium, when TeraBox gives a link |
 | Telegram bot | Yes | No |
 | Own subtitle file | Not listed | Yes |
 | Paid plan starts at | ₹29 | ₹10 for one day |

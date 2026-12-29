@@ -26,7 +26,7 @@ TechRadar reports that upload and download speeds are throttled on the free plan
 
 ## Would downloading be better?
 
-For a long video on an unstable connection, yes. Download it once on Wi-Fi, if you are allowed to keep it, and play it offline. See the [download guide](/blog/terabox-downloader-2027).
+For a long video on an unstable connection, yes. Download it once on Wi-Fi, if you are allowed to keep it, and play it offline. On this site, downloading is part of Premium. See the [download guide](/blog/terabox-downloader-2027).
 
 ## It freezes at the same second every time
 

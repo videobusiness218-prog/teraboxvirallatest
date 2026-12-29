@@ -25,7 +25,7 @@ def page(slug,title,desc,body,schema=None,index=True,scripts="",date=None,lang="
 <link rel="manifest" href="/site.webmanifest"><link rel="stylesheet" href="/style.css">{ld}
 </head>
 <body>
-<header><div><a class="logo" href="/"><img src="/favicon-32x32.png" alt="" width="32" height="32">{NAME}</a><span class="links"><a class="account" id="accountLink" href="/account">Login</a><a class="buy" id="buyLink" href="/premium">⚡ <span class="wide">Buy&nbsp;</span>Premium<span class="price">&nbsp;₹10</span></a></span></div></header>
+<header><div><a class="logo" href="/"><img src="/favicon-32x32.png" alt="" width="32" height="32">{NAME}</a><span class="links"><a class="account" id="accountLink" href="/account">Login</a><a class="buy" id="buyLink" href="/premium"><span class="bolt" aria-hidden="true">⚡</span>&nbsp;<span class="wide">Buy&nbsp;</span>Premium<span class="price">&nbsp;₹10</span></a></span></div></header>
 <main>
 {body}
 </main>
@@ -42,13 +42,13 @@ faqs=[('What is TeraBox?','TeraBox is a cloud storage service. People use it to 
 ('Is TeraBox free to use?','There is a free plan, and a paid TeraBox Premium plan with extra features. TeraBox Premium is separate from TeraBoxViral Premium.'),
 ('What is a TeraBox link?','It is a share link to a file stored on TeraBox. Paste a public video link into the box above to watch it here.'),
 ('How can I watch a TeraBox video online?','Copy the share link, paste it into the box on this page and press Play Video.'),
-("Can I download a TeraBox video here?","Yes, when TeraBox provides a download link for the file. A Download button then appears under the video. Save only files you are allowed to keep."),
+("Can I download a TeraBox video here?","Yes, with Premium, from ₹10 for one day. A Download button appears under the video when TeraBox provides a download link for the file. Watching is free. Save only files you are allowed to keep."),
 ("What video quality can I watch?","360p and 480p, when TeraBox provides them for that video. Use the Quality menu under the player to switch."),
 ("Can I add subtitles?","Yes. Press Subtitles and choose an .srt or .vtt file from your device. The file stays in your browser."),
 ("Can I play a TeraBox video without the app?","Yes. Paste a public share link into the box and press Play. The video plays in your browser."),
 ("Why will my link not play?","The link may be expired, deleted, or password protected. Ask the sender for a fresh public link."),
 ("Does TeraBoxViral store videos?","No. We do not host or upload files. The video is streamed from the share link you paste."),
-("What does Premium change?","Premium removes ads on this website until your plan ends. It is not a TeraBox subscription."),
+("What does Premium change?","Premium removes ads on this website and lets you download videos until your plan ends. A download needs a link from TeraBox, so a few files cannot be saved. It is not a TeraBox subscription."),
 ("How do I create an account?","Choose a Premium plan, enter your email and a password, and pay. Your account is created as soon as the payment is confirmed. You do not need one to watch videos."),
 ("How do I renew Premium?","When your plan ends, press Renew, choose a plan and pay. Log in with the same email and password."),
 ("Is TeraBoxViral the official TeraBox site?",NOTE)]
@@ -63,7 +63,7 @@ f"""<h1>How to play TeraBox videos online</h1><p>You need one thing: a public Te
 <h2>Play a video in 3 steps</h2>
 <ol><li>Press and hold the link and choose Copy. Do not tap it, because that may open the app store.</li><li>Open the <a href="/">player</a> and press Paste.</li><li>Press Play Video.</li></ol>
 <h2>What the player controls do</h2>
-<div class="table"><table><tr><th>Control</th><th>Use it to</th></tr><tr><td>Quality</td><td>Switch between 360p and 480p. Choose 360p to save data</td></tr><tr><td>Speed</td><td>Play from 0.5x to 2x</td></tr><tr><td>Subtitles</td><td>Load your own .srt or .vtt file</td></tr><tr><td>Mini player</td><td>Keep watching in a small window while you do something else</td></tr><tr><td>Download</td><td>Save the file, when TeraBox provides a link</td></tr></table></div>
+<div class="table"><table><tr><th>Control</th><th>Use it to</th></tr><tr><td>Quality</td><td>Switch between 360p and 480p. Choose 360p to save data</td></tr><tr><td>Speed</td><td>Play from 0.5x to 2x</td></tr><tr><td>Subtitles</td><td>Load your own .srt or .vtt file</td></tr><tr><td>Mini player</td><td>Keep watching in a small window while you do something else</td></tr><tr><td>Download</td><td>Save the file with Premium, when TeraBox provides a link</td></tr></table></div>
 <p>If you close the page, paste the same link later on the same browser and the video continues where you stopped.</p>
 <h2>Links the player accepts</h2><p>Share links from these addresses:</p>{DOMAINS}
 <h2>Links that do not work</h2><ul><li>Password-protected shares</li><li>Private files that were never shared</li><li>Deleted or expired files</li><li>Photos and documents, because this is a video player</li></ul>
@@ -73,17 +73,22 @@ page("play-terabox-on-android-iphone","Play TeraBox Videos on Android and iPhone
 <h2>Android</h2><ol><li>Press and hold the link and choose Copy link.</li><li>Open <a href="/">the player</a> in Chrome.</li><li>Press Paste, then Play Video.</li></ol><p>Press Mini player to keep the video on screen while you use other apps.</p>
 <h2>iPhone and iPad</h2><ol><li>Press and hold the link and tap Copy.</li><li>Open <a href="/">the player</a> in Safari.</li><li>Tap Paste and allow it when Safari asks, then tap Play Video.</li></ol>
 <h2>Add the player to your home screen</h2><p>In Chrome, open the menu and choose Add to Home screen. In Safari, tap Share, then Add to Home Screen. It opens like an app but takes almost no space.</p>
-<h2>Where downloads go</h2><p>On Android, look in Files, then Downloads. On iPhone, look in the Files app, then Downloads. To move a video to Photos, open it, tap Share and choose Save Video.</p>
+<h2>Where downloads go</h2><p>Downloading is part of <a href="/premium">Premium</a>. On Android, look in Files, then Downloads. On iPhone, look in the Files app, then Downloads. To move a video to Photos, open it, tap Share and choose Save Video.</p>
 <h2>Use less mobile data</h2><p>Choose 360p in the Quality menu before a long video, and leave downloads for Wi-Fi.</p>""")
 
-page("premium","Premium - Remove Ads | TeraBoxViral","Remove ads on TeraBoxViral for 1, 7 or 30 days.",
-"""<h1 id="title">Premium: no ads</h1><p id="status">Choose a plan.</p>
+page("premium","Premium: No Ads and Video Downloads | TeraBoxViral","Watch without ads and download TeraBox videos on TeraBoxViral. Plans for 1, 7 or 30 days, from ₹10.",
+"""<h1 id="title">Premium: no ads and downloads</h1><p id="status">Choose a plan.</p>
 <div class="plans" id="plans"><button data-plan="day" data-name="1 Day">1 Day<b>₹10</b></button><button data-plan="week" data-name="7 Days">7 Days<b>₹60</b></button><button data-plan="month" data-name="30 Days">30 Days<b>₹200</b></button></div>
 <p id="haveAccount">Already a Premium user? <a href="/account">Log in</a></p>
 <form id="payForm" class="stack" hidden><p class="chosen"><b id="chosen"></b> <button type="button" id="change" class="link">Change plan</button></p><p id="as" hidden></p>
 <fieldset id="fields"><input id="email" type="email" required autocomplete="email" placeholder="Email" aria-label="Email"><input id="password" type="password" required minlength="8" maxlength="128" autocomplete="new-password" placeholder="Password (8+ characters)" aria-label="Password"><input id="confirm" type="password" required minlength="8" maxlength="128" autocomplete="new-password" placeholder="Enter password again" aria-label="Enter password again"><button type="button" id="forgot" class="link">Forgot password?</button></fieldset>
 <button id="pay">Pay</button></form>
-<p id="msg" role="status"></p><p class="small">One-time payment, no auto-renewal. Premium removes ads on this website when you are logged in, on any device. By paying you accept our <a href="/terms">terms</a> and <a href="/refund-policy">refund policy</a>.</p>""",
+<p id="msg" role="status"></p>
+<h2>What you get with Premium</h2>
+<ul class="perks"><li><b>🚫 No ads</b>Watch without ads on this website.</li><li><b>⬇️ Download videos</b>Save a video to your phone or computer, when TeraBox provides a download link for it.</li><li><b>📱 Use it on any device</b>Log in with the same email and password.</li><li><b>✅ Pay once</b>No auto-renewal. Your plan simply ends on its last day.</li></ul>
+<h2>Free or Premium?</h2>
+<div class="table compare"><table><tr><th>Feature</th><th>Free</th><th>Premium</th></tr><tr><td>Watch TeraBox videos</td><td>Yes</td><td>Yes</td></tr><tr><td>Quality, speed and subtitles</td><td>Yes</td><td>Yes</td></tr><tr><td>No ads</td><td>No</td><td><b>Yes</b></td></tr><tr><td>Download videos</td><td>No</td><td><b>Yes</b></td></tr></table></div>
+<p class="small">One-time payment, no auto-renewal. By paying you accept our <a href="/terms">terms</a> and <a href="/refund-policy">refund policy</a>.</p>""",
 scripts='<script src="https://checkout.razorpay.com/v1/checkout.js" defer></script><script src="/checkout.js" defer></script>')
 
 page("account","Login | TeraBoxViral","Log in to your TeraBoxViral Premium account.",
@@ -94,7 +99,7 @@ page("account","Login | TeraBoxViral","Log in to your TeraBoxViral Premium accou
 <p id="msg" role="status"></p>""",index=False,scripts='<script src="/account.js" defer></script>')
 
 def legal(slug,title,body): page(slug,f"{title} | TeraBoxViral",f"{title} for TeraBoxViral.",f"<h1>{title}</h1><p class='small'>Last updated {TODAY}</p>{body}")
-legal("about","About",f"<p>TeraBoxViral is a browser video player and downloader for public TeraBox share links. {NOTE}</p><h2>What we do</h2><p>You paste a link. We ask a streaming provider for the video address and play it in your browser. We do not host, index or list videos, and you cannot search for videos here.</p><h2>How the site is paid for</h2><p>Free visitors see ads. <a href='/premium'>Premium</a> removes them, from ₹10 for one day.</p><h2>How we write our guides</h2><p>When we compare other players, we say that we run this site. We take details from each site's own pages and do not claim tests we have not done. If something is wrong, email {MAIL} and we will correct it.</p><h2>Problem links</h2><p>Report a link on our <a href='/copyright-and-abuse'>copyright and abuse page</a>.</p>")
+legal("about","About",f"<p>TeraBoxViral is a browser video player and downloader for public TeraBox share links. {NOTE}</p><h2>What we do</h2><p>You paste a link. We ask a streaming provider for the video address and play it in your browser. We do not host, index or list videos, and you cannot search for videos here.</p><h2>How the site is paid for</h2><p>Free visitors see ads. <a href='/premium'>Premium</a> removes them and adds downloads, from ₹10 for one day.</p><h2>How we write our guides</h2><p>When we compare other players, we say that we run this site. We take details from each site's own pages and do not claim tests we have not done. If something is wrong, email {MAIL} and we will correct it.</p><h2>Problem links</h2><p>Report a link on our <a href='/copyright-and-abuse'>copyright and abuse page</a>.</p>")
 legal("contact","Contact",f"<p>Email <a href='mailto:{MAIL}'>{MAIL}</a> for support, payments or complaints. For payments include your payment ID.</p>")
 legal("privacy-policy","Privacy Policy",f"<p>We send the link you paste to our streaming provider to find the video. Our host processes IP addresses for security and rate limiting. Razorpay processes payments and receives your contact and payment details. Your email, login and plan history are stored with Google Firebase. Firebase stores your password in protected form; we do not keep a copy. If you start a payment and do not finish it, no account is made, and the email and encrypted password you entered are deleted after about 3 days. A cookie keeps you logged in for 30 days. Your browser also remembers where you stopped in a video; we do not receive this. Advertising partners may use cookies. To ask about your data, email {MAIL}.</p>")
 legal("terms","Terms of Use","<p>Use the player only for files you own or have permission to view. You must not use it for intimate or private images shared without consent, any sexual content involving minors, pirated works or anything unlawful. We may block links and users. The service depends on third parties and may be unavailable.</p>")
@@ -163,16 +168,16 @@ PLAYER_JS='<script src="/player.js" defer></script>'
 ALT=f'<link rel="alternate" hreflang="en" href="{SITE}/"><link rel="alternate" hreflang="hi" href="{SITE}/hi"><link rel="alternate" hreflang="x-default" href="{SITE}/">'
 site_ld={"@context":"https://schema.org","@type":"WebSite","name":NAME,"url":SITE+"/"}
 page("index","TeraBox Player & Downloader Online 2027 | TeraBoxViral",
-"Paste a TeraBox share link to watch the video online or download it. No app and no login. Works on Android, iPhone and PC.",
+"Paste a TeraBox share link to watch the video online free. No app and no login. Download with Premium from ₹10. Works on Android, iPhone and PC.",
 f"""<section class="hero"><h1>TeraBox Player &amp; Downloader Online 2027</h1>
 <p class="sub">100% Working TeraBox video player. Watch TeraBox videos &amp; movies online at high quality.</p>
 {player("Paste TeraBox video link","Paste","Play Video","Choose a video","Quality","Speed","Subtitles","Mini player","Download")}
 <h2>How to play a TeraBox link</h2>
 <ol><li>In TeraBox, choose Share and copy the link.</li><li>Paste it in the box above.</li><li>Press Play Video.</li></ol>
 <h2>What you can do with this TeraBox player</h2>
-<ul class="features"><li><b>Watch without the app</b>No install, TeraBox account or login needed.</li><li><b>Download the video</b>Save the file when TeraBox provides a link.</li><li><b>Choose the quality</b>360p to save data, 480p for a sharper picture.</li><li><b>Change the speed</b>From 0.5x to 2x.</li><li><b>Add subtitles</b>Load your own .srt or .vtt file.</li><li><b>Continue watching</b>Paste the link again to start where you stopped.</li></ul>
+<ul class="features"><li><b>Watch without the app</b>No install, TeraBox account or login needed.</li><li><b>Download with Premium</b>Save the file when TeraBox provides a link. From ₹10.</li><li><b>Choose the quality</b>360p to save data, 480p for a sharper picture.</li><li><b>Change the speed</b>From 0.5x to 2x.</li><li><b>Add subtitles</b>Load your own .srt or .vtt file.</li><li><b>Continue watching</b>Paste the link again to start where you stopped.</li></ul>
 <h2>How to download a TeraBox video</h2>
-<p>Play the video first. If TeraBox gives a download link, a <b>Download</b> button appears under the player with the file size. On a phone, the file goes to your Downloads folder. Read the full <a href="/blog/terabox-downloader-2027">TeraBox downloader guide</a> for iPhone, Android and PC.</p>
+<p>Play the video first. If TeraBox gives a download link, a <b>Download</b> button appears under the player with the file size. Downloading needs <a href="/premium">Premium</a>, from ₹10 for one day. On a phone, the file goes to your Downloads folder. Read the full <a href="/blog/terabox-downloader-2027">TeraBox downloader guide</a> for iPhone, Android and PC.</p>
 <h2>TeraBox links that work here</h2>
 <p>TeraBox uses many web addresses. The player accepts public share links from:</p>{DOMAINS}
 <h2>This player or the TeraBox app?</h2>
@@ -189,17 +194,17 @@ f"""<section class="hero"><h1>TeraBox Player &amp; Downloader Online 2027</h1>
 hi_faq=[("TeraBox क्या है?","TeraBox एक क्लाउड स्टोरेज सेवा है। लोग इसमें फोटो, वीडियो और फाइलें रखते हैं और लिंक से शेयर करते हैं।"),
 ("क्या TeraBox ऐप के बिना वीडियो चल सकता है?","हां। पब्लिक शेयर लिंक यहां पेस्ट करें और वीडियो चलाएं दबाएं।"),
 ("क्या लॉगिन करना जरूरी है?","वीडियो देखने के लिए नहीं। लॉगिन सिर्फ Premium खरीदने के लिए चाहिए।"),
-("क्या वीडियो डाउनलोड हो सकता है?","हां, जब TeraBox उस फाइल का डाउनलोड लिंक देता है। तब वीडियो के नीचे डाउनलोड बटन दिखता है। वही फाइल सेव करें जिसे रखने की आपको अनुमति है।"),
+("क्या वीडियो डाउनलोड हो सकता है?","हां, Premium के साथ, ₹10 से। जब TeraBox उस फाइल का डाउनलोड लिंक देता है, तब वीडियो के नीचे डाउनलोड बटन दिखता है। वही फाइल सेव करें जिसे रखने की आपको अनुमति है।"),
 ("मेरा लिंक क्यों नहीं चल रहा?","लिंक एक्सपायर, डिलीट या पासवर्ड वाला हो सकता है। भेजने वाले से नया लिंक मांगें।"),
 ("क्या यह TeraBox की आधिकारिक वेबसाइट है?","नहीं। TeraBoxViral एक स्वतंत्र वेबसाइट है और TeraBox से जुड़ी नहीं है।")]
-page("hi","TeraBox वीडियो प्लेयर ऑनलाइन 2027: बिना ऐप देखें | TeraBoxViral","TeraBox लिंक पेस्ट करें और वीडियो ब्राउज़र में देखें या डाउनलोड करें। ऐप और लॉगिन की जरूरत नहीं। Android, iPhone और PC पर चलता है।",
+page("hi","TeraBox वीडियो प्लेयर ऑनलाइन 2027: बिना ऐप देखें | TeraBoxViral","TeraBox लिंक पेस्ट करें और वीडियो ब्राउज़र में मुफ्त देखें। डाउनलोड Premium में, ₹10 से। ऐप और लॉगिन की जरूरत नहीं। Android, iPhone और PC पर चलता है।",
 f"""<section class="hero"><h1>TeraBox वीडियो प्लेयर और डाउनलोडर 2027</h1>
 <p class="sub">TeraBox लिंक पेस्ट करें और बिना ऐप के वीडियो देखें।</p>
 {player("TeraBox लिंक डालें","पेस्ट","वीडियो चलाएं","वीडियो चुनें","क्वालिटी","स्पीड","सबटाइटल","मिनी प्लेयर","डाउनलोड")}
 <h2>TeraBox वीडियो कैसे देखें?</h2>
 <ol><li>TeraBox लिंक को दबाकर रखें और कॉपी करें।</li><li>ऊपर वाले बॉक्स में पेस्ट करें।</li><li>वीडियो चलाएं दबाएं।</li></ol>
 <h2>TeraBox वीडियो कैसे डाउनलोड करें?</h2>
-<p>पहले वीडियो चलाएं। अगर TeraBox डाउनलोड लिंक देता है, तो वीडियो के नीचे डाउनलोड बटन दिखेगा। फाइल आपके फोन के Downloads फोल्डर में जाती है।</p>
+<p>पहले वीडियो चलाएं। अगर TeraBox डाउनलोड लिंक देता है, तो वीडियो के नीचे डाउनलोड बटन दिखेगा। डाउनलोड के लिए <a href="/premium">Premium</a> चाहिए, ₹10 से। फाइल आपके फोन के Downloads फोल्डर में जाती है।</p>
 <h2>वीडियो नहीं चल रहा?</h2>
 <ul><li>पूरा लिंक दोबारा कॉपी करें। वह https से शुरू होना चाहिए।</li><li>वीडियो रुक रहा है तो 360p चुनें।</li><li>Wi-Fi और मोबाइल डेटा बदलकर देखें।</li><li>लिंक एक्सपायर हो तो भेजने वाले से नया लिंक मांगें।</li></ul>
 <h2>कौन से लिंक चलते हैं?</h2>{DOMAINS}
