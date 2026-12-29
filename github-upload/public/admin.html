@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | TeraBoxViral</title><meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<header><div><a class="logo" href="/"><img src="/favicon-32x32.png" alt="" width="32" height="32">Admin</a><span class="links"><button id="refresh" hidden>Refresh</button><button id="logout" hidden>Log out</button></span></div></header>
+<main>
+<form id="login" class="stack" hidden><h1>Admin login</h1><input id="username" required autocomplete="username" autocapitalize="off" placeholder="Username" aria-label="Username"><input id="pass" type="password" required autocomplete="current-password" placeholder="Password" aria-label="Password"><button>Log in</button></form>
+<p id="msg" role="status"></p>
+<div id="panel" hidden>
+<h2>Revenue</h2><div class="stats" id="stats"></div>
+<h2>Add a user or give a plan</h2>
+<form id="add" class="grid"><label>Email<input id="aEmail" type="email" required autocomplete="off"></label><label>Password<input id="aPass" type="text" minlength="8" autocomplete="off" placeholder="8+ characters"></label>
+<label>Plan<select id="aPlan"><option value="day">1 Day (₹10)</option><option value="week">7 Days (₹60)</option><option value="month">30 Days (₹200)</option></select></label><label>Amount received (₹)<input id="aAmount" type="number" min="0" max="100000" step="0.01" value="0" inputmode="decimal"></label>
+<button>Add plan</button></form>
+<p class="small">For someone who already has an account, leave the password empty to keep their old one. The amount is added to your revenue.</p>
+<h2>Terminate a user</h2>
+<form id="end" class="grid"><label>Email<input id="eEmail" type="email" required autocomplete="off"></label><button class="danger">Terminate</button></form>
+<h2>Users</h2>
+<form id="find"><input id="q" type="search" placeholder="Search by email" aria-label="Search by email" autocapitalize="off"><button>Search</button></form>
+<div class="table"><table class="cards" id="users"></table></div><button id="more" hidden>Show more</button>
+</div>
+</main>
+<script src="/admin.js"></script>
+</body></html>

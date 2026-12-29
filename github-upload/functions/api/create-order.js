@@ -1,0 +1,42 @@
+import { json, readBody, cleanEmail, userCookies, limited, razorpay, PLANS } from "../_lib/util.js";
+import { checkPassword, findAccount } from "../_lib/firebase.js";
+import { currentMember, ensureMember, savePending, publicView, statusOf } from "../_lib/members.js";
+
+// A new buyer gets no account here. It is made only after Razorpay confirms the payment.
+export async function onRequestPost({ request, env }) {
+  const b = await readBody(request);
+  if (!Object.hasOwn(PLANS, b.plan)) return json({ message: "Choose a plan first." }, 400);
+  if (await limited(request, "order", 15)) return json({ message: "Too many attempts. Try again in 10 minutes." }, 429);
+
+  let user, fresh, cookies = [];
+  if (b.email === undefined) {
+    user = await currentMember(env, request);
+    if (!user) return json({ message: "Enter your email and password." }, 401);
+  } else {
+    const email = cleanEmail(b.email), password = String(b.password ?? "");
+    if (!email) return json({ message: "Enter a valid email." }, 400);
+    if (password.length < 8 || password.length > 128) return json({ message: "Use a password with 8 or more characters." }, 400);
+    let uid;
+    try { uid = await checkPassword(env, email, password); }
+    catch (e) {
+      if (e.code === "USER_DISABLED") return json({ message: "This account has been closed. Contact support." }, 403);
+      throw e;
+    }
+    if (uid) {
+      user = await ensureMember(env, uid, email);
+      if (user.blocked) return json({ message: "This account has been closed. Contact support." }, 403);
+      cookies = await userCookies(env, uid);
+    } else if (await findAccount(env, email)) {
+      return json({ message: "This email already has an account, and the password is different. Use the old password or press Forgot password.", exists: true }, 409);
+    } else fresh = { email, password };
+  }
+  if (user && statusOf(user) === "active") return json({ active: true, ...publicView(user) }, 200, cookies);
+
+  const plan = PLANS[b.plan], email = user?.email || fresh.email;
+  const order = await razorpay(env, "orders", {
+    method: "POST",
+    body: JSON.stringify({ amount: plan.amount, currency: "INR", receipt: "tbv_" + Date.now(), notes: { plan: b.plan, email, ...(user && { uid: user.id }) } }),
+  });
+  if (fresh) await savePending(env, order.id, fresh.email, fresh.password);
+  return json({ key: env.RAZORPAY_KEY_ID, orderId: order.id, amount: order.amount, name: plan.name, email }, 200, cookies);
+}
