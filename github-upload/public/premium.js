@@ -21,9 +21,12 @@ window.showOffer = () => {
   box.className = "popup";
   box.setAttribute("role", "dialog");
   box.setAttribute("aria-label", "Premium offer");
-  box.innerHTML = `<button aria-label="Close">✕</button><b>${offerExpired ? "Your Premium has expired" : "👑 Watch without ads"}</b>
-    <p>No ads, full screen and downloads</p><a href="/premium">${BOLT} ${offerExpired ? "Renew" : "Buy"} Premium ₹10</a>`;
-  box.querySelector("button").onclick = () => { box.remove(); offerLater(); };
+  box.innerHTML = `<button aria-label="Close">✕</button><svg class="crown" viewBox="0 0 64 44" aria-hidden="true"><path fill="#facc15" d="M6 32 2 10l15 10L32 2l15 18 15-10-4 22zM7 36h50v6H7z"/></svg><b>${offerExpired ? "Your Premium has expired" : "Buy Premium"}</b>
+    <ul><li>No ads</li><li>Full screen</li><li>Downloads</li></ul><p><strong>₹10</strong> only</p><a href="/premium">${BOLT} ${offerExpired ? "Renew" : "Buy"} now</a>`;
+  const close = () => { box.remove(); removeEventListener("keydown", esc); offerLater(); };
+  const esc = (e) => { if (e.key === "Escape") close(); };
+  box.querySelector("button").onclick = close;
+  addEventListener("keydown", esc);
   document.body.append(box);
 };
 window.premiumReady.then((s) => {

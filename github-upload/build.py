@@ -1,4 +1,4 @@
-import json, datetime, html, re, os, glob, shutil
+import hashlib, json, datetime, html, re, os, glob, shutil
 SITE="https://teraboxviral.in"; NAME="TeraBoxViral"; MAIL="videobusiness218@gmail.com"; TODAY=datetime.date.today().isoformat()
 ADSENSE="ca-pub-3787284122309300"   # your AdSense publisher ID, "" to switch ads off
 GOOGLE_VERIFY=os.environ.get("GOOGLE_VERIFY","").strip()                    # Search Console "HTML tag" code, if you use that method
@@ -7,12 +7,16 @@ UPDATED="2026-12-29"   # change this only when you really edit the normal pages;
 urls=[]
 HEAD_EXTRA=(f'<meta name="google-adsense-account" content="{ADSENSE}">' if ADSENSE else "")+(f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">' if GOOGLE_VERIFY else "")
 
+# Every styling and script file gets a code made from its content. When a file changes, its address changes,
+# so nobody is shown an old saved copy.
+def fresh(text): return re.sub(r'(href|src)="/([\w-]+\.(?:css|js))(?:\?v=\w+)?"',lambda m: f'{m[1]}="/{m[2]}?v={hashlib.sha256(open("public/"+m[2],"rb").read()).hexdigest()[:10]}"',text)
+
 def page(slug,title,desc,body,schema=None,index=True,scripts="",date=None,lang="en-IN",alt="",kind="website"):
     url=SITE+"/"+("" if slug=="index" else slug)
     if index: urls.append((url,date))
     ld="".join(f'<script type="application/ld+json">{json.dumps(s)}</script>' for s in (schema or []))
     robots="index, follow" if index else "noindex"
-    open(f"public/{slug}.html","w",encoding="utf-8").write(f'''<!DOCTYPE html>
+    open(f"public/{slug}.html","w",encoding="utf-8").write(fresh(f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#facc15">
@@ -35,7 +39,9 @@ def page(slug,title,desc,body,schema=None,index=True,scripts="",date=None,lang="
 <a href="/refund-policy">Cancellation &amp; refunds</a><a href="/shipping-policy">Shipping</a><a href="/copyright-and-abuse">Copyright &amp; abuse</a></nav></footer>
 <script src="/premium.js" defer></script><script src="/ads.js" defer></script>{scripts}
 </body></html>
-''')
+'''))
+admin_page=open("public/admin.html",encoding="utf-8").read()
+open("public/admin.html","w",encoding="utf-8").write(fresh(admin_page))
 
 faqs=[('What is TeraBox?','TeraBox is a cloud storage service. People use it to back up photos, videos and documents and to share them with a link.'),
 ('What are the main features of TeraBox?','Cloud backup, file sharing by link, access from phone and computer, and in-app video playback. The TeraBox app also offers AI tools and paid Premium plans.'),
