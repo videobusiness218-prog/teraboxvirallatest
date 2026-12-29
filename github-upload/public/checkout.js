@@ -46,7 +46,12 @@ $("payForm").onsubmit = async (e) => {
     say("");
     const box = new window.Razorpay({
       key: order.key, order_id: order.orderId, amount: order.amount, currency: "INR",
-      name: "TeraBoxViral", description: "Premium " + order.name, prefill: { email: order.email }, theme: { color: "#facc15" },
+      name: "TeraBoxViral", description: "Premium " + order.name, prefill: { email: order.email }, readonly: { email: true }, theme: { color: "#facc15" },
+      ...(order.hidePhone && { hidden: { contact: true } }),
+      config: { display: { // UPI first, other methods below it
+        blocks: { upi: { name: "Pay with UPI", instruments: [{ method: "upi" }] } },
+        sequence: ["block.upi"], preferences: { show_default_blocks: true },
+      } },
       modal: { ondismiss: () => say("Payment was not completed. Press Pay to try again.") },
       handler: async (r) => {
         say("Confirming your payment...");
