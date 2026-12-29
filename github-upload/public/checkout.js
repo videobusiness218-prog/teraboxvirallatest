@@ -2,6 +2,24 @@ const $ = (id) => document.getElementById(id);
 const say = (text) => { $("msg").textContent = text; };
 let plan, member;
 
+// The buyer can see the password they are creating.
+const showPasswords = (on) => { for (const id of ["password", "confirm"]) $(id).type = on ? "text" : "password"; };
+$("showpw").onchange = () => showPasswords($("showpw").checked);
+showPasswords($("showpw").checked);
+const why = { download: "Downloading needs Premium. Choose a plan.", fullscreen: "Full screen needs Premium. Choose a plan." }[new URLSearchParams(location.search).get("from")];
+if (why) $("status").textContent = why;
+
+function showLogin({ email, password }) {
+  $("title").textContent = "Payment successful"; $("status").textContent = ""; say("");
+  $("doneEmail").textContent = email; $("donePassword").textContent = password;
+  $("copyLogin").onclick = async () => {
+    try { await navigator.clipboard.writeText(`TeraBoxViral login\nEmail: ${email}\nPassword: ${password}`); $("copyLogin").textContent = "Copied"; }
+    catch { say("Press and hold the password to copy it."); }
+  };
+  document.getElementById("buyLink")?.remove(); document.getElementById("accountLink").textContent = "Account";
+  $("done").hidden = false; $("done").scrollIntoView({ block: "center" });
+}
+
 window.premiumReady.then((s) => {
   member = s.loggedIn ? s : null;
   if (s.premium) return isActive(s);
@@ -32,7 +50,9 @@ document.querySelectorAll("[data-plan]").forEach((button) => {
     if (!member) $("email").focus();
   };
 });
-$("change").onclick = () => { $("plans").hidden = false; $("payForm").hidden = true; $("haveAccount").hidden = !!member; $("status").textContent = "Choose a plan."; say(""); };
+const chosenPlan = new URLSearchParams(location.search).get("plan"); // picked in the pop-up
+window.premiumReady.then((m) => { if (!m.premium && /^(day|week|month)$/.test(chosenPlan)) document.querySelector(`[data-plan=${chosenPlan}]`).click(); });
+$("change").onclick = () => { $("plans").hidden = false; $("payForm").hidden = true; $("haveAccount").hidden = !!member; $("status").textContent = "Pay once. No auto-renewal."; say(""); };
 
 $("payForm").onsubmit = async (e) => {
   e.preventDefault();
@@ -54,7 +74,7 @@ $("payForm").onsubmit = async (e) => {
         for (let i = 0; i < 10; i++) { // the account is made once Razorpay confirms the money
           try {
             await window.api("verify-payment", r);
-            if (login) await window.api("login", login);
+            if (login) { await window.api("login", login); return showLogin(login); }
             return location.assign("/account?paid=1");
           } catch { await new Promise((ok) => setTimeout(ok, 4000)); }
         }

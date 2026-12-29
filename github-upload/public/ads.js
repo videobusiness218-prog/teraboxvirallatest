@@ -5,8 +5,19 @@ window.premiumReady.then((s) => {
     return;
   }
   document.querySelectorAll("[data-ad]").forEach((slot) => {
-    slot.innerHTML = '<a class="house" href="/premium">Remove ads and download videos with Premium, from ₹10</a>';
+    slot.innerHTML = '<a class="house" href="/premium">No ads, full screen and downloads with Premium, from ₹10</a>';
   });
+  // Monetag. Never on pages where people type a password or pay.
+  if (!/^\/(premium|account|admin)/.test(location.pathname)) {
+    const pop = document.createElement("script");
+    pop.dataset.zone = "12597389";
+    pop.src = "https://al5sm.com/tag.min.js";
+    const push = document.createElement("script");
+    push.async = true;
+    push.dataset.cfasync = "false";
+    push.src = "https://5gvci.com/act/files/tag.min.js?z=12597391";
+    document.body.append(pop, push);
+  }
   const client = document.querySelector('meta[name="google-adsense-account"]')?.content;
   if (!client) return;
   const script = document.createElement("script");

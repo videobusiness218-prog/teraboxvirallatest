@@ -28,8 +28,10 @@ function toFile(f) {
   const fast = f?.fast_stream_url || {};
   const streams = ["480p", "360p"].filter((q) => safe(fast[q])).map((q) => ({ label: q, url: fast[q] }));
   if (!streams.length && safe(f?.stream_url)) streams.push({ label: "Auto", url: f.stream_url });
+  // The original file, or a plain video file of the best quality when TeraBox gives no download link.
+  const download = safe(f?.normal_dlink) || streams.find((s) => /\.mp4(\?|$)/i.test(s.url))?.url || "";
   return { title: f?.name || "", size: f?.size_formatted || "", duration: f?.duration || "",
-    thumb: safe(f?.thumbnail), download: safe(f?.normal_dlink), streams };
+    thumb: safe(f?.thumbnail), download, streams };
 }
 
 async function overLimit(request) {

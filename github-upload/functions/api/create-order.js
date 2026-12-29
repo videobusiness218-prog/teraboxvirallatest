@@ -1,6 +1,15 @@
-import { json, readBody, cleanEmail, userCookies, limited, razorpay, PLANS } from "../_lib/util.js";
+import { json, readBody, cleanEmail, userCookies, limited, razorpay, trim, PLANS } from "../_lib/util.js";
 import { checkPassword, findAccount } from "../_lib/firebase.js";
 import { currentMember, ensureMember, savePending, publicView, statusOf } from "../_lib/members.js";
+
+// The site owner's own number, so buyers are not asked for theirs. Left out if it is not an Indian mobile.
+function ownerPhone(env) {
+  const digits = String(env.RAZORPAY_CONTACT || "").replace(/\D/g, "").slice(-10);
+  return /^[6-9]\d{9}$/.test(digits) ? "+91" + digits : undefined;
+}
+
+// Opening /api/create-order in a browser shows if the phone setting works. It never shows the number.
+export const onRequestGet = ({ env }) => json({ phone: ownerPhone(env) ? "ready" : env.RAZORPAY_CONTACT ? "not a valid Indian mobile number" : "missing" });
 
 // A new buyer gets no account here. It is made only after Razorpay confirms the payment.
 export async function onRequestPost({ request, env }) {
@@ -37,9 +46,7 @@ export async function onRequestPost({ request, env }) {
     method: "POST",
     body: JSON.stringify({ amount: plan.amount, currency: "INR", receipt: "tbv_" + Date.now(), notes: { plan: b.plan, email, ...(user && { uid: user.id }) } }),
   });
-  // The site owner's own number, so buyers are not asked for theirs. Left out if it is not an Indian mobile.
-  const digits = String(env.RAZORPAY_CONTACT || "").replace(/\D/g, "").slice(-10);
-  const contact = /^[6-9]\d{9}$/.test(digits) ? "+91" + digits : undefined;
+  const contact = ownerPhone(env);
   if (fresh) await savePending(env, order.id, fresh.email, fresh.password);
-  return json({ key: env.RAZORPAY_KEY_ID, orderId: order.id, amount: order.amount, name: plan.name, email, contact }, 200, cookies);
+  return json({ key: trim(env.RAZORPAY_KEY_ID), orderId: order.id, amount: order.amount, name: plan.name, email, contact }, 200, cookies);
 }

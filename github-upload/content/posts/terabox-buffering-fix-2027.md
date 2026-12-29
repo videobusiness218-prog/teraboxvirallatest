@@ -1,6 +1,6 @@
 title: TeraBox Video Buffering? How to Stop It in 2027
 description: Stop a TeraBox video from buffering. Test whether it is your network, the quality setting or the free plan limit.
-date: 2027-03-22
+date: 2027-03-08
 ---
 Buffering means the video plays faster than it arrives. Find out which part is slow before you change settings.
 

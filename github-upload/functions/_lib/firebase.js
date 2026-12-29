@@ -39,7 +39,7 @@ const post = (body, token) => ({
 
 // ---- Accounts ----
 const publicAuth = (env, method, body) =>
-  call(`https://identitytoolkit.googleapis.com/v1/accounts:${method}?key=${encodeURIComponent(env.FIREBASE_WEB_API_KEY)}`, post(body));
+  call(`https://identitytoolkit.googleapis.com/v1/accounts:${method}?key=${encodeURIComponent(String(env.FIREBASE_WEB_API_KEY || "").trim())}`, post(body));
 const adminAuth = async (env, path, body) =>
   call(`https://identitytoolkit.googleapis.com/v1/projects/${account(env).project_id}/accounts${path}`, post(body, await accessToken(env)));
 

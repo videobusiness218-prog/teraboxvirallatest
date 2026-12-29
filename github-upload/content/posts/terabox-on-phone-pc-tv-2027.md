@@ -1,6 +1,6 @@
 title: TeraBox on Android, iPhone, PC and Smart TV (2027 Guide)
 description: Play a TeraBox link on any device in 2027. Exact steps for Android, iPhone, Windows, Mac, Smart TV and Chromecast.
-date: 2027-02-08
+date: 2027-01-25
 ---
 The link is the same on every device. Only the way you copy it and get it on screen changes.
 
@@ -23,7 +23,7 @@ Copy the link and open the player in Safari. The video plays in Apple's own play
 
 ## Windows and Mac
 
-Right-click the link and copy the address. If you have a subtitle file, load it with the Subtitles button before you go fullscreen.
+Right-click the link and copy the address. If you have a subtitle file, load it with the Subtitles button before you go fullscreen. Full screen is part of [Premium](/premium).
 
 ## Smart TV
 

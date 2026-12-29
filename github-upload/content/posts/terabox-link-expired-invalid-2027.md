@@ -1,6 +1,6 @@
 title: TeraBox Link Expired or Invalid? What It Means (2027)
 description: Why a TeraBox link says expired or invalid, how to check whether the file still exists and what to ask the sender.
-date: 2027-03-15
+date: 2027-03-01
 ---
 "Expired" and "invalid" sound alike but have different causes. One needs a new link. The other may be fixed by copying the link again.
 

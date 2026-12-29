@@ -13,8 +13,9 @@ function show(s) {
 (async () => {
   const s = await window.premiumReady;
   show(s);
-  if (paid === "1" && s.premium) say("🎉 Payment successful. Ads are removed.");
+  if (paid === "1" && s.premium) say("🎉 Payment successful. Ads are removed. Full screen and downloads are unlocked.");
 })();
+$("showpw").onchange = () => { $("password").type = $("showpw").checked ? "text" : "password"; };
 $("loginForm").onsubmit = async (e) => {
   e.preventDefault(); say("Please wait...");
   try { const s = await window.api("login", { email: $("email").value, password: $("password").value }); location.assign(s.premium ? "/account" : "/premium"); }

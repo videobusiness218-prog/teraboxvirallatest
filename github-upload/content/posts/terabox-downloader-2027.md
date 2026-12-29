@@ -10,7 +10,7 @@ There are two ways to save a TeraBox video in 2027: the official app, or a brows
 2. Paste it into the [TeraBoxViral player](/) and press Play Video.
 3. Press **Download** under the video. This needs our [Premium pass](/premium), from ₹10 for one day. Watching is free. The button shows the file size when TeraBox reports one.
 
-If there is no Download button, TeraBox did not return a download link for that file. Use the official app instead. Check that the button appears before you buy a pass.
+If the button says the download is not available, TeraBox did not return a link for that file. Use the official app instead. You can see this before you buy a pass.
 
 ## Where the file goes
 

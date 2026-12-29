@@ -31,10 +31,11 @@ export function safeEqual(a, b) {
   return diff === 0;
 }
 
+export const trim = (v) => String(v || "").trim(); // pasted keys often carry a space
 export async function razorpay(env, path, init = {}) {
   const res = await fetch("https://api.razorpay.com/v1/" + path, {
     ...init,
-    headers: { Authorization: "Basic " + btoa(env.RAZORPAY_KEY_ID + ":" + env.RAZORPAY_KEY_SECRET), "Content-Type": "application/json" },
+    headers: { Authorization: "Basic " + btoa(trim(env.RAZORPAY_KEY_ID) + ":" + trim(env.RAZORPAY_KEY_SECRET)), "Content-Type": "application/json" },
   });
   if (!res.ok) throw new Error("Razorpay " + res.status);
   return res.json();
