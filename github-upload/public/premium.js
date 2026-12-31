@@ -17,7 +17,9 @@ window.premiumReady = (async () => {
 const BOLT = '<span class="bolt" aria-hidden="true">⚡</span>';
 let offerExpired = false;
 const EVERY = 21000; // the offer comes back this long after it is closed
-function offerLater() { setTimeout(() => (document.hidden ? offerLater() : window.showOffer()), EVERY); }
+// Waits while the visitor is pasting a link or the video is loading.
+const pasting = () => document.hidden || document.activeElement?.id === "link" || document.getElementById("play")?.disabled;
+function offerLater(wait = EVERY) { setTimeout(() => (pasting() ? offerLater(3000) : window.showOffer()), wait); }
 window.showOffer = () => {
   if (document.querySelector(".popup")) return;
   const box = document.createElement("div");

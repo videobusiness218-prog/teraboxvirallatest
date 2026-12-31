@@ -20,23 +20,41 @@ const loadHls = () => hlsScript ??= new Promise((resolve) => {
   document.head.append(s);
 });
 
-// Reads the link out of whatever was pasted, even a whole share message.
-const linkIn = (text) => (text.match(/https:\/\/[^\s<>"']+/i) || [])[0];
+// Reads the link out of whatever was pasted: a whole share message, http, or an address without https.
+function linkIn(text) {
+  const found = String(text).match(/(?:https?:\/\/)?(?:[\w-]+\.)+[a-z]{2,}\/[^\s<>"']+/i)?.[0].replace(/[).,;!\]]+$/, "");
+  return found && "https://" + found.replace(/^https?:\/\//i, "");
+}
 
 // Safari lets a video start with sound only if it was loaded during a tap, so this runs first, before any waiting.
 function prime() {
   hls?.destroy(); hls = null;
   video.removeAttribute("src"); video.load();
 }
-$("paste").onclick = async () => {
+async function pasteLink() {
+  let reading; // ask for the clipboard first, while the browser still counts this as a tap
+  try { reading = navigator.clipboard.readText(); } catch (e) { reading = Promise.reject(e); }
   prime();
-  try {
-    const link = linkIn(await navigator.clipboard.readText());
-    if (!link) return say("Copy a TeraBox link first, then press Paste.");
-    $("link").value = link; typed = link.length;
-    load();
-  } catch { say("Press and hold the box to paste."); }
-};
+  let text;
+  try { text = await reading; }
+  catch { // blocked, or an app's own browser that has no Paste button support
+    $("link").value = ""; typed = 0; $("link").focus();
+    return say("Your browser blocked the Paste button. Press and hold the box above, then tap Paste.");
+  }
+  const link = linkIn(text);
+  if (!link) return say("No link found. Copy the TeraBox link first, then press Paste.");
+  $("link").value = link; typed = link.length;
+  load();
+}
+$("paste").onclick = pasteLink;
+// Ad code may listen for taps on the whole page. A tap on the link box or its buttons is never an ad tap:
+// an ad tab opening at that moment would make the browser cancel the paste.
+for (const type of ["pointerdown", "pointerup", "mousedown", "mouseup", "touchstart", "touchend", "click"])
+  window.addEventListener(type, (e) => {
+    if (!e.target.closest?.("#playForm")) return;
+    e.stopImmediatePropagation(); // focusing, long press and the Play button still work
+    if (type === "click" && e.target.closest("#paste")) pasteLink();
+  }, true);
 let typed = 0; // a jump in length means a paste, so the video starts by itself
 $("link").oninput = (e) => {
   const text = $("link").value, pasted = e.inputType === "insertFromPaste" || text.length - typed > 10, link = pasted && linkIn(text);
@@ -89,15 +107,22 @@ function show(file, resume) {
   dl.target = file.download ? "_blank" : "";
   dl.textContent = file.canDownload ? dl.dataset.label + (file.size ? ` (${file.size})` : "") : dl.dataset.none;
   if (!file.canDownload) dl.removeAttribute("href");
+  document.dispatchEvent(new Event("videoready")); // ads may start now
   $("tools").hidden = false; $("player").classList.add("ready"); $("unmute").hidden = true;
   say([file.title, file.duration].filter(Boolean).join(" · "));
   start(file.streams[0].url, resume ? Number(store.get(shareKey)) || 0 : 0);
 }
 
-$("playForm").onsubmit = (e) => { e.preventDefault(); prime(); load(); };
+$("playForm").onsubmit = (e) => {
+  e.preventDefault();
+  const link = linkIn($("link").value);
+  if (!link) return say("Paste a TeraBox link first.");
+  $("link").value = link; typed = link.length;
+  prime(); load();
+};
 async function load() {
   if ($("play").disabled) return;
-  $("play").disabled = true;
+  $("play").disabled = true; $("link").blur(); // closes the phone keyboard
   $("player").classList.remove("ready"); video.muted = false;
   $("player").scrollIntoView({ block: "nearest", behavior: "smooth" });
   say("Loading...");

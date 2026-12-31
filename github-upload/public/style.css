@@ -107,3 +107,21 @@ header .account{white-space:nowrap}
 .player:-webkit-full-screen{max-width:none;width:100%;height:100%;margin:0;border:0;border-radius:0}.player:-webkit-full-screen video{height:100%;aspect-ratio:auto}
 @media(max-width:420px){.player:not(.ios) #vol{display:none}.player button{min-width:36px}.bar span{font-size:13px}}
 .topics li{padding:0}.topics a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px}
+
+/* Compact phone layout. Fields keep 16px text, because iPhones zoom the page when it is smaller. */
+@media(max-width:600px){
+body{font-size:14.5px;line-height:1.5}
+header{padding:2px 10px}header .logo{font-size:15px}header .logo img{width:22px;height:22px}header .account,header .buy{font-size:12.5px;min-height:40px}header .buy{padding:0 9px;min-height:32px;border-radius:6px}
+main{padding:10px 12px 18px}h1{font-size:1.2rem}h2{font-size:1.05rem;margin:20px 0 8px}p{margin:8px 0}
+.hero{margin-bottom:8px}.hero h1{font-size:1.12rem;margin-bottom:4px}.hero .sub{font-size:13px;margin:0 0 10px}
+.field input{padding:9px 78px 9px 12px;border-radius:10px}.field button{padding:0 14px;font-size:14px;right:3px;top:3px;bottom:3px}
+#play{font-size:15px;min-height:42px;padding:8px 16px;max-width:200px;border-radius:10px}#msg{margin:4px 0;font-size:13.5px}#playForm{gap:7px}
+.player{max-width:320px;border-width:2px;border-radius:10px;margin:4px auto}.player button{min-width:34px;height:36px;font-size:16px}.bar{padding:10px 4px 0}.bar span{font-size:12px}#seek{height:22px}#quieter,#louder{font-size:21px}#full{font-size:20px}.player #bigplay{width:52px;height:52px;font-size:21px}.player #unmute{font-size:14px;padding:0 14px}
+.tools{align-items:end;gap:6px;margin:8px 0;max-width:340px;margin-inline:auto}.tools button,.tools a,.filebtn{font-size:13px;min-height:40px;padding:6px 10px}.tools label{font-size:12.5px}select,.tools select{min-height:40px;padding:5px 10px}.tools #download{min-height:42px;font-size:15px}.tools #download.off{font-size:13px}
+.house{padding:7px;margin:8px 0;font-size:13px}.features li{padding:9px 10px;font-size:13px}.domains li{font-size:12.5px;padding:2px 8px}.topics a{min-height:40px;padding:0 6px}
+table,.cards td:first-child{font-size:13.5px}th,td{padding:7px 6px}.posts a{padding:9px 11px}.small,footer,.crumbs,.date,.posts span{font-size:12.5px}
+summary{min-height:42px;padding:9px 0}footer{padding:14px 12px}footer nav a{min-height:40px;padding:0 8px}.promo{padding:10px}.cta a{padding:10px 18px}
+.stack input{padding:10px 12px}.stack button,#pay{min-height:44px;font-size:15px}.stack .link{font-size:14px;min-height:40px}.showpw{min-height:40px}.perks li{padding:9px}.done b{font-size:16px}
+.offer{padding:18px 12px 8px;border-radius:18px}.offer .crown{width:42px;height:29px;margin-bottom:6px}.offer h1,.offer h2{font-size:23px;margin-bottom:8px}.chips{font-size:13.5px;gap:2px 12px;margin-bottom:6px}.offer p{font-size:13.5px}.offer .plans{gap:12px}.offer .plans::before{font-size:17px;margin-top:4px;padding-bottom:6px}
+.plan{min-height:72px;padding:9px 16px;border-radius:14px}.plan span{font-size:18px}.plan small{font-size:13px}.offer .plan b{font-size:32px}.plan i{font-size:11.5px;top:-11px;padding:4px 10px}.offer .have{margin:8px 0 0}
+}

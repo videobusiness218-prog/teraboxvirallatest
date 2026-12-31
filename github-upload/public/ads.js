@@ -8,7 +8,7 @@ window.premiumReady.then((s) => {
     slot.innerHTML = '<a class="house" href="/premium">No ads, full screen and downloads with Premium, from ₹10</a>';
   });
   // Monetag. Never on pages where people type a password or pay.
-  if (!/^\/(premium|account|admin)/.test(location.pathname)) {
+  const monetag = () => {
     const pop = document.createElement("script");
     pop.dataset.zone = "12597389";
     pop.src = "https://al5sm.com/tag.min.js";
@@ -17,7 +17,10 @@ window.premiumReady.then((s) => {
     push.dataset.cfasync = "false";
     push.src = "https://5gvci.com/act/files/tag.min.js?z=12597391";
     document.body.append(pop, push);
-  }
+  };
+  // On player pages it starts once a video is found. Before that, its first ad tab stopped people from pasting.
+  if (document.getElementById("playForm")) document.addEventListener("videoready", monetag, { once: true });
+  else if (!/^\/(premium|account|admin)/.test(location.pathname)) monetag();
   const client = document.querySelector('meta[name="google-adsense-account"]')?.content;
   if (!client) return;
   const script = document.createElement("script");

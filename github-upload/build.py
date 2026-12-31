@@ -166,7 +166,7 @@ guides+=[("/how-to-play-terabox-videos","How to Play TeraBox Videos Online (Step
          ("/play-terabox-on-android-iphone","Play TeraBox Videos on Android and iPhone","Watch a share link in Chrome or Safari on your phone.")]
 LATEST='<div class="posts">'+"".join(f'<a href="{u}"><b>{html.escape(t)}</b><span>{html.escape(d)}</span></a>' for u,t,d in guides)+'</div><p><a href="/blog">View all blog posts</a></p>'
 
-def player(ph,paste,play,files,q,speed,subs,pip,dl,none,tap): return f"""<form id="playForm"><div class="field"><input id="link" type="url" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" enterkeyhint="go" required placeholder="{ph}" aria-label="{ph}"><button type="button" id="paste">{paste}</button></div>
+def player(ph,paste,play,files,q,speed,subs,pip,dl,none,tap): return f"""<form id="playForm"><div class="field"><input id="link" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="{ph}" aria-label="{ph}"><button type="button" id="paste">{paste}</button></div>
 <button id="play">▶ {play}</button></form>
 <p id="msg" role="status"></p></section>
 <div class="player" id="player" tabindex="-1"><video id="video" playsinline webkit-playsinline preload="none"></video><span class="spin" aria-hidden="true"></span>
