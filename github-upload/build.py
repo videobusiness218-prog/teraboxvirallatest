@@ -105,7 +105,7 @@ page("account","Login | TeraBoxViral","Log in to your TeraBoxViral Premium accou
 """<h1>Your account</h1>
 <form id="loginForm" class="stack" hidden><input id="email" type="email" required autocomplete="email" placeholder="Email" aria-label="Email"><input id="password" type="password" required autocomplete="current-password" placeholder="Password" aria-label="Password"><label class="showpw"><input type="checkbox" id="showpw"> Show password</label>
 <button>Log in</button><button type="button" id="forgot" class="link">Forgot password?</button><p>New here? Your account is created after you <a href="/premium">buy Premium</a>.</p></form>
-<div id="signedIn" hidden><p>Signed in as <b id="who"></b></p><p id="plan"></p><p class="cta"><a id="renew" href="/premium" hidden>Renew Premium</a></p><button id="logout" class="second">Log out</button></div>
+<div id="signedIn" hidden><p>Signed in as <b id="who"></b></p><p id="plan"></p><p class="cta"><a id="renew" href="/premium" hidden>Renew Premium</a></p><p><button type="button" id="check" class="alt" hidden>I already paid. Check my payment</button></p><button id="logout" class="second">Log out</button></div>
 <p id="msg" role="status"></p>""",index=False,scripts='<script src="/account.js" defer></script>')
 
 def legal(slug,title,body): page(slug,f"{title} | TeraBoxViral",f"{title} for TeraBoxViral.",f"<h1>{title}</h1><p class='small'>Last updated {UPDATED}</p>{body}")

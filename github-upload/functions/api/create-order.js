@@ -1,6 +1,6 @@
 import { json, readBody, cleanEmail, userCookies, limited, razorpay, trim, orderCookies, PLANS } from "../_lib/util.js";
 import { checkPassword, findAccount } from "../_lib/firebase.js";
-import { currentMember, ensureMember, savePending, publicView, statusOf } from "../_lib/members.js";
+import { currentMember, ensureMember, savePending, publicView, statusOf, member, restore } from "../_lib/members.js";
 
 // The site owner's own number, so buyers are not asked for theirs. Left out if it is not an Indian mobile.
 function ownerPhone(env) {
@@ -39,6 +39,9 @@ export async function onRequestPost({ request, env }) {
       return json({ message: "This email already has an account, and the password is different. Use the old password or press Forgot password.", exists: true }, 409);
     } else fresh = { email, password };
   }
+  if (user && statusOf(user) !== "active") { // an earlier payment may have gone through: use it instead of charging again
+    try { if ((await restore(env, user.email, user.id)).done) user = await member(env, user.id); } catch (e) { console.error("restore", e.message); }
+  }
   if (user && statusOf(user) === "active") return json({ active: true, ...publicView(user) }, 200, cookies);
 
   const plan = PLANS[b.plan], email = user?.email || fresh.email;
@@ -48,6 +51,6 @@ export async function onRequestPost({ request, env }) {
   });
   const contact = ownerPhone(env);
   cookies = [...cookies, ...await orderCookies(env, { order: order.id, ...(fresh || { uid: user.id }) })];
-  if (fresh) await savePending(env, order.id, fresh.email, fresh.password);
+  await savePending(env, order.id, email, fresh?.password);
   return json({ key: trim(env.RAZORPAY_KEY_ID), orderId: order.id, amount: order.amount, name: plan.name, email, contact }, 200, cookies);
 }

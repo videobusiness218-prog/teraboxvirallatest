@@ -12,7 +12,7 @@ window.premiumReady = (async () => {
     try { const s = await window.api("resume", {}); if (s.loggedIn) return s; guest.waiting = s.waiting; } catch {}
   }
   if (!document.cookie.includes("tbv_in=1")) return guest;
-  try { return await window.api("me"); } catch { return guest; }
+  try { return { ...await window.api("me"), waiting: guest.waiting }; } catch { return guest; }
 })();
 const BOLT = '<span class="bolt" aria-hidden="true">⚡</span>';
 let offerExpired = false;
@@ -41,5 +41,13 @@ window.premiumReady.then((s) => {
   if (s.premium) return buy.remove();
   if (offerExpired) buy.innerHTML = BOLT + "&nbsp;Renew ₹10";
   if (/^\/(premium|account)/.test(location.pathname)) return;
+  if (s.waiting) { // paid a moment ago and the bank is slow: keep asking, then show the account
+    let tries = 0;
+    const ask = async () => {
+      const r = await window.api("resume", {}).catch(() => ({}));
+      if (r.premium) location.assign("/account?paid=1"); else if (++tries < 30) setTimeout(ask, 6000);
+    };
+    setTimeout(ask, 4000);
+  }
   offerLater(); // never shown to Premium users
 });

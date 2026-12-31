@@ -9,7 +9,7 @@ export async function onRequestPost({ request, env }) {
     return new Response("Unauthorized", { status: 403 });
   const event = JSON.parse(raw);
   const id = event.payload?.refund?.entity?.payment_id || event.payload?.payment?.entity?.id;
-  if (id && event.event === "payment.captured") await grantFromPayment(env, await razorpay(env, "payments/" + encodeURIComponent(id)));
+  if (id && ["payment.captured", "payment.authorized", "order.paid"].includes(event.event)) await grantFromPayment(env, await razorpay(env, "payments/" + encodeURIComponent(id)));
   if (id && event.event === "refund.processed") await applyRefund(env, await razorpay(env, "payments/" + encodeURIComponent(id)));
   return new Response("OK");
 }
